@@ -26,10 +26,10 @@ public class MecanicoDAO {
                 mecanico.setMecanicoId(rs.getInt(1));
             }
             
-            System.out.println("✅ Mecânico inserido com sucesso! ID: " + mecanico.getMecanicoId());
+            System.out.println("Mecânico inserido com sucesso! ID: " + mecanico.getMecanicoId());
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao inserir mecânico: " + e.getMessage());
+            System.err.println("Erro ao inserir mecânico: " + e.getMessage());
         }
     }
     
@@ -53,7 +53,7 @@ public class MecanicoDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao listar mecânicos: " + e.getMessage());
+            System.err.println("Erro ao listar mecânicos: " + e.getMessage());
         }
         
         return mecanicos;
@@ -79,7 +79,7 @@ public class MecanicoDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao buscar mecânico: " + e.getMessage());
+            System.err.println("Erro ao buscar mecânico: " + e.getMessage());
         }
         
         return mecanico;
@@ -98,11 +98,11 @@ public class MecanicoDAO {
             
             int linhas = ps.executeUpdate();
             if (linhas > 0) {
-                System.out.println("✅ Mecânico atualizado com sucesso!");
+                System.out.println("Mecânico atualizado com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao atualizar mecânico: " + e.getMessage());
+            System.err.println("Erro ao atualizar mecânico: " + e.getMessage());
         }
     }
     
@@ -116,11 +116,11 @@ public class MecanicoDAO {
             int linhas = ps.executeUpdate();
             
             if (linhas > 0) {
-                System.out.println("✅ Mecânico deletado com sucesso!");
+                System.out.println("Mecânico deletado com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao deletar mecânico: " + e.getMessage());
+            System.err.println("Erro ao deletar mecânico: " + e.getMessage());
         }
     }
 }

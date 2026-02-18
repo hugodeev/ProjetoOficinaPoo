@@ -26,10 +26,10 @@ public class PecaDAO {
                 peca.setPecaId(rs.getInt(1));
             }
             
-            System.out.println("✅ Peça inserida com sucesso! ID: " + peca.getPecaId());
+            System.out.println("Peça inserida com sucesso! ID: " + peca.getPecaId());
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao inserir peça: " + e.getMessage());
+            System.err.println("Erro ao inserir peça: " + e.getMessage());
         }
     }
     
@@ -53,7 +53,7 @@ public class PecaDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao listar peças: " + e.getMessage());
+            System.err.println("Erro ao listar peças: " + e.getMessage());
         }
         
         return pecas;
@@ -79,7 +79,7 @@ public class PecaDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao buscar peça: " + e.getMessage());
+            System.err.println("Erro ao buscar peça: " + e.getMessage());
         }
         
         return peca;
@@ -99,11 +99,11 @@ public class PecaDAO {
             
             int linhas = ps.executeUpdate();
             if (linhas > 0) {
-                System.out.println("✅ Peça atualizada com sucesso!");
+                System.out.println("Peça atualizada com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao atualizar peça: " + e.getMessage());
+            System.err.println("Erro ao atualizar peça: " + e.getMessage());
         }
     }
     
@@ -117,11 +117,11 @@ public class PecaDAO {
             int linhas = ps.executeUpdate();
             
             if (linhas > 0) {
-                System.out.println("✅ Peça deletada com sucesso!");
+                System.out.println("Peça deletada com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao deletar peça: " + e.getMessage());
+            System.err.println("Erro ao deletar peça: " + e.getMessage());
         }
     }
 }

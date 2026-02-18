@@ -10,8 +10,8 @@ public class OrdemServico {
     private LocalDate dataAbertura;
     private String status;
     private double valorTotal;
-    private Veiculo veiculo;
-    private Mecanico mecanico;
+    private Veiculo veiculo_id;
+    private Mecanico mecanico_id;
     
     // Listas para os itens da ordem
     private List<OrdemPeca> pecas = new ArrayList<>();
@@ -25,8 +25,8 @@ public class OrdemServico {
     public OrdemServico(String status, Veiculo veiculo, Mecanico mecanico) {
         this();
         this.status = status;
-        this.veiculo = veiculo;
-        this.mecanico = mecanico;
+        this.veiculo_id = veiculo;
+        this.mecanico_id = mecanico;
     }
     
     // Métodos para calcular valor total
@@ -57,11 +57,11 @@ public class OrdemServico {
     public double getValorTotal() { return valorTotal; }
     public void setValorTotal(double valorTotal) { this.valorTotal = valorTotal; }
     
-    public Veiculo getVeiculo() { return veiculo; }
-    public void setVeiculo(Veiculo veiculo) { this.veiculo = veiculo; }
+    public Veiculo getVeiculo() { return veiculo_id; }
+    public void setVeiculo(Veiculo veiculo) { this.veiculo_id = veiculo; }
     
-    public Mecanico getMecanico() { return mecanico; }
-    public void setMecanico(Mecanico mecanico) { this.mecanico = mecanico; }
+    public Mecanico getMecanico() { return mecanico_id; }
+    public void setMecanico(Mecanico mecanico) { this.mecanico_id = mecanico; }
     
     public List<OrdemPeca> getPecas() { return pecas; }
     public void setPecas(List<OrdemPeca> pecas) { this.pecas = pecas; }
@@ -76,8 +76,8 @@ public class OrdemServico {
                 ", data=" + dataAbertura +
                 ", status='" + status + '\'' +
                 ", valor=R$" + valorTotal +
-                ", veiculo=" + veiculo.getPlaca() +
-                ", mecanico=" + mecanico.getNome() +
+                ", veiculo=" + veiculo_id.getPlaca() +
+                ", mecanico=" + mecanico_id.getNome() +
                 '}';
     }
 }

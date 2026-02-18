@@ -9,32 +9,24 @@ import java.util.List;
 public class ClienteDAO {
     
     // CREATE
-    public void inserir(Cliente cliente) {
-        String sql = "INSERT INTO cliente (nome, cpf, telefone, estado, cidade, rua, data_cadastro) " +
-                     "VALUES (?, ?, ?, ?, ?, ?, ?)";
+    public void inserir(Cliente c) {
+        String sql = "INSERT INTO cliente (nome, cpf, telefone, estado, cidade, rua, data_cadastro) VALUES (?,?,?,?,?,?,?)";
         
-        try (PreparedStatement ps = Conexao.getConexao().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+        try (PreparedStatement ps = Conexao.getConexao().prepareStatement(sql)) {
+            ps.setString(1, c.getNome());
+            ps.setString(2, c.getCpf());
+            ps.setString(3, c.getTelefone());
+            ps.setString(4, c.getEstado());
+            ps.setString(5, c.getCidade());
+            ps.setString(6, c.getRua());
             
-            ps.setString(1, cliente.getNome());
-            ps.setString(2, cliente.getCpf());
-            ps.setString(3, cliente.getTelefone());
-            ps.setString(4, cliente.getEstado());
-            ps.setString(5, cliente.getCidade());
-            ps.setString(6, cliente.getRua());
-            ps.setDate(7, Date.valueOf(cliente.getDataCadastro()));
+            // Usar a data atual do sistema
+            ps.setDate(7, java.sql.Date.valueOf(java.time.LocalDate.now()));
             
-            ps.executeUpdate();
-            
-            // Recuperar ID gerado
-            ResultSet rs = ps.getGeneratedKeys();
-            if (rs.next()) {
-                cliente.setClienteId(rs.getInt(1));
-            }
-            
-            System.out.println("✅ Cliente inserido com sucesso! ID: " + cliente.getClienteId());
-            
+            ps.execute();
+            System.out.println("Cliente inserido!");
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao inserir cliente: " + e.getMessage());
+            System.out.println("Erro: " + e.getMessage());
         }
     }
     
@@ -61,7 +53,7 @@ public class ClienteDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao listar clientes: " + e.getMessage());
+            System.err.println("Erro ao listar clientes: " + e.getMessage());
         }
         
         return clientes;
@@ -90,7 +82,7 @@ public class ClienteDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao buscar cliente: " + e.getMessage());
+            System.err.println("Erro ao buscar cliente: " + e.getMessage());
         }
         
         return cliente;
@@ -111,11 +103,11 @@ public class ClienteDAO {
             
             int linhas = ps.executeUpdate();
             if (linhas > 0) {
-                System.out.println("✅ Cliente atualizado com sucesso!");
+                System.out.println("Cliente atualizado com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao atualizar cliente: " + e.getMessage());
+            System.err.println("Erro ao atualizar cliente: " + e.getMessage());
         }
     }
     
@@ -129,13 +121,13 @@ public class ClienteDAO {
             int linhas = ps.executeUpdate();
             
             if (linhas > 0) {
-                System.out.println("✅ Cliente deletado com sucesso!");
+                System.out.println("Cliente deletado com sucesso!");
             } else {
-                System.out.println("⚠️ Cliente não encontrado.");
+                System.out.println("Cliente não encontrado.");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao deletar cliente: " + e.getMessage());
+            System.err.println("Erro ao deletar cliente: " + e.getMessage());
         }
     }
 }

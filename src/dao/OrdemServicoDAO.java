@@ -63,12 +63,12 @@ public class OrdemServicoDAO {
             }
             
             conn.commit(); // Confirma transação
-            System.out.println("✅ Ordem de serviço inserida com sucesso! ID: " + ordem.getOrdemId());
+            System.out.println("Ordem de serviço inserida com sucesso! ID: " + ordem.getOrdemId());
             
         } catch (SQLException e) {
             try {
                 conn.rollback(); // Desfaz em caso de erro
-                System.err.println("❌ Transação desfeita. Erro: " + e.getMessage());
+                System.err.println("Transação desfeita. Erro: " + e.getMessage());
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
@@ -109,7 +109,7 @@ public class OrdemServicoDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao listar ordens: " + e.getMessage());
+            System.err.println("Erro ao listar ordens: " + e.getMessage());
         }
         
         return ordens;
@@ -143,7 +143,7 @@ public class OrdemServicoDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao buscar ordem: " + e.getMessage());
+            System.err.println("Erro ao buscar ordem: " + e.getMessage());
         }
         
         return os;
@@ -193,7 +193,7 @@ public class OrdemServicoDAO {
             
             int linhas = ps.executeUpdate();
             if (linhas > 0) {
-                System.out.println("✅ Status da ordem atualizado para: " + novoStatus);
+                System.out.println("Status da ordem atualizado para: " + novoStatus);
             }
             
         } catch (SQLException e) {
@@ -228,7 +228,7 @@ public class OrdemServicoDAO {
                 int linhas = ps.executeUpdate();
                 
                 if (linhas > 0) {
-                    System.out.println("✅ Ordem deletada com sucesso!");
+                    System.out.println("Ordem deletada com sucesso!");
                 }
             }
             
@@ -237,7 +237,7 @@ public class OrdemServicoDAO {
         } catch (SQLException e) {
             try {
                 conn.rollback();
-                System.err.println("❌ Erro ao deletar ordem: " + e.getMessage());
+                System.err.println("Erro ao deletar ordem: " + e.getMessage());
             } catch (SQLException ex) {
                 ex.printStackTrace();
             }
@@ -272,7 +272,7 @@ public class OrdemServicoDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao buscar ordens por período: " + e.getMessage());
+            System.err.println("Erro ao buscar ordens por período: " + e.getMessage());
         }
         
         return ordens;

@@ -26,10 +26,10 @@ public class ServicoDAO {
                 servico.setServicoId(rs.getInt(1));
             }
             
-            System.out.println("✅ Serviço inserido com sucesso! ID: " + servico.getServicoId());
+            System.out.println("Serviço inserido com sucesso! ID: " + servico.getServicoId());
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao inserir serviço: " + e.getMessage());
+            System.err.println("Erro ao inserir serviço: " + e.getMessage());
         }
     }
     
@@ -53,7 +53,7 @@ public class ServicoDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao listar serviços: " + e.getMessage());
+            System.err.println("Erro ao listar serviços: " + e.getMessage());
         }
         
         return servicos;
@@ -79,7 +79,7 @@ public class ServicoDAO {
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao buscar serviço: " + e.getMessage());
+            System.err.println("Erro ao buscar serviço: " + e.getMessage());
         }
         
         return servico;
@@ -99,11 +99,11 @@ public class ServicoDAO {
             
             int linhas = ps.executeUpdate();
             if (linhas > 0) {
-                System.out.println("✅ Serviço atualizado com sucesso!");
+                System.out.println("Serviço atualizado com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao atualizar serviço: " + e.getMessage());
+            System.err.println("Erro ao atualizar serviço: " + e.getMessage());
         }
     }
     
@@ -117,11 +117,11 @@ public class ServicoDAO {
             int linhas = ps.executeUpdate();
             
             if (linhas > 0) {
-                System.out.println("✅ Serviço deletado com sucesso!");
+                System.out.println("Serviço deletado com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao deletar serviço: " + e.getMessage());
+            System.err.println("Erro ao deletar serviço: " + e.getMessage());
         }
     }
 }

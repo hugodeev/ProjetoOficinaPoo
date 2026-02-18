@@ -140,11 +140,11 @@ public class VeiculoDAO {
             
             int linhas = ps.executeUpdate();
             if (linhas > 0) {
-                System.out.println("✅ Veículo atualizado com sucesso!");
+                System.out.println("Veículo atualizado com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao atualizar veículo: " + e.getMessage());
+            System.err.println("Erro ao atualizar veículo: " + e.getMessage());
         }
     }
     
@@ -158,11 +158,11 @@ public class VeiculoDAO {
             int linhas = ps.executeUpdate();
             
             if (linhas > 0) {
-                System.out.println("✅ Veículo deletado com sucesso!");
+                System.out.println("Veículo deletado com sucesso!");
             }
             
         } catch (SQLException e) {
-            System.err.println("❌ Erro ao deletar veículo: " + e.getMessage());
+            System.err.println("Erro ao deletar veículo: " + e.getMessage());
         }
     }
 }
